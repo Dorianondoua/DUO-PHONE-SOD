@@ -6,17 +6,28 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "remotion:studio": "remotion studio src/remotion/index.ts",
+    "render:promo": "remotion render src/remotion/index.ts promo out/promo.mp4",
+    "render:films": "remotion render src/remotion/index.ts duo-unfold public/assets/videos/duo-unfold.mp4 --gl=angle --crf=24 --muted && remotion render src/remotion/index.ts duo-turntable public/assets/videos/duo-turntable.mp4 --gl=angle --crf=24 --muted && remotion render src/remotion/index.ts duo-cameras public/assets/videos/duo-cameras.mp4 --gl=angle --crf=24 --muted"
   },
   "dependencies": {
+    "@remotion/player": "4.0.551",
+    "gsap": "3.15",
+    "lenis": "1.3",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "three": "^0.186.1"
   },
   "devDependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "^4.0.551",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.186.0",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",

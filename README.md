@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# iPhone Duo — 3D scroll story
 
-## Getting Started
+A product landing page for a fictional foldable iPhone, with a 3D scroll story. The phone is built entirely in code with Three.js: it unfolds, explodes into its layers, shows its internals in X-ray and poses on a table as you scroll.
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router) · TypeScript · Three.js (WebGL) · GSAP + ScrollTrigger · Lenis · Remotion
+
+> Unofficial design concept, not affiliated with Apple. The original concept and tutorial are by Sergei Chyrkov; this is a rebuild in Next.js.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build (static)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Useful URL flags: `?quality=low|mid|high` (force a GPU tier), `?motion=reduced`, `?webgl=off` (still-image fallback), `?debug` (exposes `window.duo`, e.g. `duo.goto("cameras")`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How it works
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Piece | Where |
+| --- | --- |
+| Story script: 13 chapters, keyframes for fold, pose, camera, effects | `src/lib/story/chapters.ts` |
+| Script → one paused GSAP timeline, scrubbed by ScrollTrigger | `src/lib/story/timeline.ts` |
+| Procedural foldable phone (hinge, layers, cameras, case, internals) | `src/lib/three/device.ts` |
+| Display shader: crossfade, light sweep, under-display camera, Siri glow | `src/lib/three/screen.ts` |
+| Renderer, floor and shadows, camera spline, labels, picking | `src/lib/three/stage.ts`, `cameraPath.ts` |
+| Studio lighting, PMREM environment, animated background shader | `src/lib/three/environment.ts` |
+| Bloom (high tier only) | `src/lib/three/postfx.ts` |
+| Copy panels, counters, nav, drag-to-rotate, loader | `src/lib/experience/*` |
+| Remotion compositions (film gallery + promo cut) | `src/remotion/*` |
+| Product films rendered from the 3D model (unfold, turntable, cameras) | `src/remotion/product/*` |
 
-## Learn More
+The page markup is rendered by React (`src/components`). `startExperience()` boots the WebGL stage once on mount and returns a cleanup function, so it survives React Strict Mode and hot reload.
 
-To learn more about Next.js, take a look at the following resources:
+## Remotion
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The "In motion" gallery plays Remotion compositions through `@remotion/player`. The same compositions can be opened in the Studio or rendered to video:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run remotion:studio
+npm run render:films   # → public/assets/videos/duo-*.mp4, rendered from the 3D model
+npm run render:promo   # → out/promo.mp4 (16 s, 1080p)
+```
 
-## Deploy on Vercel
+The gallery films are not stock footage: `src/remotion/product` drives the same `Device` class the page uses, frame by frame. Each shot is a pure function of the frame number (`shots.tsx`) that returns the fold, pose, screen and camera, and `ProductStudio` (`studio.ts`) draws it with Three.js while Remotion waits on `delayRender`. To make a new film, add a shot function and an entry in `PRODUCT_FILMS`, preview it in the Studio, then render it. Renders use `--gl=angle` so WebGL runs on the GPU; if Remotion can't download its browser, add `--browser-executable` with the path to your Chrome.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Make it yours
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Put your name and link in `src/lib/site.ts`, and set `SITE_URL` when you deploy, so the Open Graph images get absolute URLs.

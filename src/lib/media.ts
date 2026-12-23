@@ -31,26 +31,26 @@ export const MEDIA = {
   "screen.inner.standby": { kind: "image", src: `${A}/images/screen-inner-standby.jpg`, alt: "StandBy calendar on the inner display" },
   "screen.inner.facetime": { kind: "image", src: `${A}/images/screen-inner-facetime.jpg`, alt: "FaceTime on the inner display" },
   "screen.inner.siri": { kind: "image", src: `${A}/images/screen-inner-siri.jpg`, alt: "Siri AI app next to its answers" },
-  "camera.duoPreview": {
+  "camera.closeUp": {
     kind: "video",
-    src: `${A}/videos/camera-duo.mp4`,
-    alt: "Close-up of the two rear cameras, then the outer display showing the subject their shot",
+    src: `${A}/videos/duo-cameras.mp4`,
+    alt: "The camera moves in on the two rear lenses as a flare crosses them",
   },
   "camera.duoPreviewStill": { kind: "image", src: `${A}/images/camera-duo-preview.webp`, alt: "Duo Preview: the subject sees the shot on the outer display" },
   "camera.smartTake": { kind: "image", src: `${A}/images/camera-smart-take.webp`, alt: "Smart Take: a group photo framed on the inner display" },
   "camera.kidCue": { kind: "image", src: `${A}/images/camera-kid-cue.webp`, alt: "Kid Cue: a child on a swing in the viewfinder" },
   "camera.duoFaceTime": { kind: "image", src: `${A}/images/camera-duo-facetime.webp`, alt: "Duo FaceTime with the family around iPhone Duo" },
-  "film.unfoldLandscape": {
+  "film.unfold": {
     kind: "video",
-    src: `${A}/videos/unfold-landscape.mp4`,
+    src: `${A}/videos/duo-unfold.mp4`,
     poster: `${A}/images/display-endframe.webp`,
     alt: "iPhone Duo unfolding into its 7.6-inch display",
   },
-  "film.unfoldPortrait": {
+  "film.turntable": {
     kind: "video",
-    src: `${A}/videos/unfold-portrait.mp4`,
+    src: `${A}/videos/duo-turntable.mp4`,
     poster: `${A}/images/unfold-1.webp`,
-    alt: "iPhone Duo opening like a book",
+    alt: "iPhone Duo turning a full circle, closed",
   },
   "film.displayEnd": {
     kind: "image",

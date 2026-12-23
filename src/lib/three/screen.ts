@@ -107,7 +107,13 @@ export class ScreenDeck {
     this.playlist = list;
   }
 
-  async load(manager: LoadingManager, cache: Record<string, HTMLImageElement>, anisotropy: number) {
+  /** `resolve` maps a media path to a URL (Remotion serves /public through staticFile()). */
+  async load(
+    manager: LoadingManager,
+    cache: Record<string, HTMLImageElement>,
+    anisotropy: number,
+    resolve: (src: string) => string = (s) => s,
+  ) {
     const loader = new ImageLoader(manager);
     loader.setCrossOrigin("anonymous");
     const keys = [...new Set(this.playlist)];
@@ -117,13 +123,13 @@ export class ScreenDeck {
         let tex: Texture;
         let video: HTMLVideoElement | undefined;
         if (m?.kind === "image") {
-          const img = cache[key] ?? (await loader.loadAsync(m.src));
+          const img = cache[key] ?? (await loader.loadAsync(resolve(m.src)));
           cache[key] = img;
           tex = new Texture(img);
         } else if (m?.kind === "video") {
           video = document.createElement("video");
           Object.assign(video, { muted: true, loop: true, playsInline: true, preload: "auto", crossOrigin: "anonymous" });
-          video.src = m.src;
+          video.src = resolve(m.src);
           tex = new VideoTexture(video);
         } else {
           tex = BLACK;
